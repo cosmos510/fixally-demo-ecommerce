@@ -8,7 +8,7 @@ interface Product {
 }
 
 export function ProductCard({ product }: { product: Product }) {
-  const [isHovered, setIsHovered] = useState(false);
+  const [_isHovered, setIsHovered] = useState(false);
 
   return (
     <div 

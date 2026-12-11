@@ -40,7 +40,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
             type="number" 
             value={quantity} 
             onChange={e => setQuantity(Number(e.target.value))}
-            tabindex="5"
+            tabIndex={5}
             min={1}
           />
         </div>
