@@ -42,6 +42,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
   return (
     <div
       className="modal-backdrop"
+      role="presentation"
       onClick={e => {
         if (e.target === e.currentTarget) {
           onClose();
