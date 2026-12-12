@@ -12,19 +12,24 @@ export function NewsletterForm() {
       <h2>Recevez nos offres</h2>
       <p>Inscrivez-vous à notre newsletter</p>
       
-      <form>
-        {/* Input sans label */}
+      <form
+        onSubmit={e => {
+          e.preventDefault();
+          handleSubmit();
+        }}
+      >
+        <label htmlFor="newsletter-email">Adresse e-mail</label>
         <input 
+          id="newsletter-email"
           type="email"
           placeholder="votre@email.com"
           value={email}
           onChange={e => setEmail(e.target.value)}
         />
         
-        {/* onClick sur div sans clavier */}
-        <div className="submit-btn" onClick={handleSubmit}>
+        <button type="submit" className="submit-btn">
           S'inscrire
-        </div>
+        </button>
       </form>
     </section>
   );
