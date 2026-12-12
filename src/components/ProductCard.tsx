@@ -17,19 +17,19 @@ export function ProductCard({ product }: { product: Product }) {
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image sans alt */}
-      <img src={product.image} className="product-image" />
+      <img src={product.image} alt={product.name} className="product-image" />
       
       <h3>{product.name}</h3>
       <p className="price">{product.price} €</p>
       
       {/* onClick sans handler clavier */}
-      <div className="add-to-cart-btn" onClick={() => alert('Ajouté !')}>
+      <button type="button" className="add-to-cart-btn" onClick={() => alert('Ajouté !')}>
         Ajouter au panier
-      </div>
+      </button>
       
       {/* Bouton icône sans nom accessible */}
-      <button className="wishlist-btn" onClick={() => {}}>
-        <svg viewBox="0 0 24 24">
+      <button type="button" className="wishlist-btn" onClick={() => {}} aria-label={`Ajouter ${product.name} à la liste de souhaits`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
       </button>
