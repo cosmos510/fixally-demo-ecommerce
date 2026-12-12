@@ -64,14 +64,16 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
         <p className="price">{product.price} €</p>
 
         <div className="quantity-selector">
-          <label htmlFor={quantityId}>Quantité :</label>
-          <input 
-            id={quantityId}
-            type="number" 
-            value={quantity} 
-            onChange={e => setQuantity(Number(e.target.value))}
-            min={1}
-          />
+          <label htmlFor={quantityId}>
+            Quantité :
+            <input 
+              id={quantityId}
+              type="number" 
+              value={quantity} 
+              onChange={e => setQuantity(Number(e.target.value))}
+              min={1}
+            />
+          </label>
         </div>
 
         <button type="button" className="cta-btn" onClick={() => onClose()}>
