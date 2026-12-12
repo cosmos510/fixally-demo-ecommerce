@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface Product {
   id: string;
@@ -15,39 +15,67 @@ interface QuickViewModalProps {
 
 export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
   const [quantity, setQuantity] = useState(1);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const titleId = `quick-view-title-${product.id}`;
+  const quantityId = `quick-view-quantity-${product.id}`;
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+    return () => {
+      previouslyFocused?.focus();
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onClose]);
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      {/* Dialog sans aria-modal */}
-      <div role="dialog" className="modal-content" onClick={e => e.stopPropagation()}>
+    <div
+      className="modal-backdrop"
+      onClick={e => {
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
+    >
+      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="modal-content">
         
-        <button className="close-btn" onClick={onClose}>
-          <svg viewBox="0 0 24 24">
+        <button type="button" className="close-btn" onClick={onClose} aria-label="Fermer" ref={closeButtonRef}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
           </svg>
         </button>
 
-        <img src={product.image} />
+        <img src={product.image} alt={product.name} />
         
-        <h2>{product.name}</h2>
+        <h2 id={titleId}>{product.name}</h2>
         <p>{product.description}</p>
         <p className="price">{product.price} €</p>
 
-        {/* Input sans label + tabindex positif */}
         <div className="quantity-selector">
-          <span>Quantité :</span>
+          <label htmlFor={quantityId}>Quantité :</label>
           <input 
+            id={quantityId}
             type="number" 
             value={quantity} 
             onChange={e => setQuantity(Number(e.target.value))}
-            tabIndex={5}
             min={1}
           />
         </div>
 
-        <div className="cta-btn" onClick={() => onClose()}>
+        <button type="button" className="cta-btn" onClick={() => onClose()}>
           Ajouter au panier
-        </div>
+        </button>
       </div>
     </div>
   );
