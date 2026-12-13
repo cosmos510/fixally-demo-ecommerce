@@ -45,6 +45,13 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
         e.preventDefault();
         onClose();
       }}
+      onKeyDown={e => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          onClose();
+        }
+      }}
       onClick={e => {
         if (e.target === e.currentTarget) {
           onClose();
