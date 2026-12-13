@@ -22,6 +22,7 @@ export function NewsletterForm() {
         <input 
           id="newsletter-email"
           type="email"
+          autoComplete="email"
           placeholder="votre@email.com"
           value={email}
           onChange={e => setEmail(e.target.value)}
