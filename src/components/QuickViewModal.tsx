@@ -19,37 +19,39 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
   const titleId = `quick-view-title-${product.id}`;
   const quantityId = `quick-view-quantity-${product.id}`;
 
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
+    const dialog = dialogRef.current;
     const previouslyFocused = document.activeElement as HTMLElement | null;
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
     closeButtonRef.current?.focus();
     return () => {
+      if (dialog?.open) {
+        dialog.close();
+      }
       previouslyFocused?.focus();
     };
   }, []);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [onClose]);
-
   return (
-    <div
+    <dialog
+      ref={dialogRef}
       className="modal-backdrop"
-      role="presentation"
+      aria-labelledby={titleId}
+      onCancel={e => {
+        e.preventDefault();
+        onClose();
+      }}
       onClick={e => {
         if (e.target === e.currentTarget) {
           onClose();
         }
       }}
     >
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="modal-content">
+      <div className="modal-content">
         
         <button type="button" className="close-btn" onClick={onClose} aria-label="Fermer" ref={closeButtonRef}>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -80,6 +82,6 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
           Ajouter au panier
         </button>
       </div>
-    </div>
+    </dialog>
   );
 }
